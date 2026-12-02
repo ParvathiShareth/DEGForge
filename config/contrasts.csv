@@ -1,0 +1,11 @@
+Contrast_ID,Comparison,Test_Group,Reference_Group
+RT_C01,Skin_vs_Rhizome,Skin,Rhizome
+RT_C02,Heart_vs_Rhizome,Heart,Rhizome
+RT_C03,UpwardTip_vs_Rhizome,UpwardTip,Rhizome
+RT_C04,LateralTip_vs_Rhizome,LateralTip,Rhizome
+RT_C05,Heart_vs_Skin,Heart,Skin
+RT_C06,UpwardTip_vs_Skin,UpwardTip,Skin
+RT_C07,LateralTip_vs_Skin,LateralTip,Skin
+RT_C08,Heart_vs_UpwardTip,Heart,UpwardTip
+RT_C09,Heart_vs_LateralTip,Heart,LateralTip
+RT_C10,UpwardTip_vs_LateralTip,UpwardTip,LateralTip

@@ -1,0 +1,41 @@
+# Snakemake
+.snakemake/
+.snakemake_timestamp
+dag.png
+
+# Pipeline results and large data
+outputs/
+results/
+data/
+sra/
+ncbi/
+
+# Sequencing and alignment files
+*.fastq
+*.fastq.gz
+*.fq
+*.fq.gz
+*.sra
+*.bam
+*.bai
+*.sam
+Unmapped.out.mate*
+
+# Local configuration (keep the example tracked)
+config/config.yml
+
+# Logs
+*.log
+logs/
+
+# R
+.Rhistory
+.RData
+.Rproj.user/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+__pycache__/

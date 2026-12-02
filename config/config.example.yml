@@ -1,0 +1,46 @@
+# Copy to config/config.yml and edit. config.yml is git-ignored.
+
+# --- Inputs ---------------------------------------------------------------
+sample_table: "config/samples.csv"       # columns: sample,group
+contrast_table: "config/contrasts.csv"   # columns: Contrast_ID,Comparison,Test_Group,Reference_Group
+
+# Keep this OUTSIDE the repository (large files). Absolute path recommended.
+output_dir: "results"
+
+# --- Reference (downloaded automatically if the files do not exist) -------
+reference:
+  fasta: "data/reference/GCF_018446385.1_Zo_v1.1_genomic.fna"
+  fasta_url: "https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/018/446/385/GCF_018446385.1_Zo_v1.1/GCF_018446385.1_Zo_v1.1_genomic.fna.gz"
+
+annotation:
+  gtf: "data/reference/GCF_018446385.1_Zo_v1.1_genomic.gtf"
+  gtf_url: "https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/018/446/385/GCF_018446385.1_Zo_v1.1/GCF_018446385.1_Zo_v1.1_genomic.gtf.gz"
+
+# --- Threads per job -------------------------------------------------------
+threads:
+  get_data: 4
+  fastp: 5
+  star_index: 8
+  star_align: 8
+  featurecounts: 8
+
+# --- Tool settings ----------------------------------------------------------
+fastp:
+  min_length: 30
+
+star:
+  sjdbOverhang: 149                  # read length - 1 (150 bp reads -> 149)
+  limitGenomeGenerateRAM: 24000000000
+  limitBAMsortRAM: 8000000000
+
+featurecounts:
+  strand: 0                          # 0 unstranded, 1 forward, 2 reverse
+  feature_type: "exon"
+  attribute: "gene_id"
+
+# --- DESeq2 ------------------------------------------------------------------
+deseq2:
+  padj: 0.05
+  lfc: 1
+  min_count: 10                      # keep genes with >= min_count reads ...
+  min_samples: 3                     # ... in at least this many samples (use the smallest group size)
